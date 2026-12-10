@@ -400,6 +400,8 @@ details.certset summary{cursor:pointer;font-family:var(--display);font-weight:50
 .cert .sig .n{min-height:6mm}
 .cert .date{margin-top:auto;font-size:12.5pt;color:#4b5a54;text-align:center;padding-bottom:3mm}
 .signers{display:flex;flex-direction:column;gap:8px;grid-column:1/-1}
+.settbl{width:100%;border-collapse:collapse}.settbl th,.settbl td{text-align:right;padding:8px;border-bottom:1px solid var(--line);font-size:14px}.settbl select{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:120px}
+#modSet .signer input{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .signer{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .signer input{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0;flex:1 1 180px}
 .signer .num{width:24px;height:24px;font-size:12px}
@@ -457,6 +459,7 @@ details.certset summary{cursor:pointer;font-family:var(--display);font-weight:50
     <button type="button" data-m="msg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>رسائل المعلمين</button>
     <button type="button" data-m="follow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="8" r="3.5"/><path d="M3 20c.6-3.6 3.2-5.5 6.5-5.5 1.6 0 3 .4 4.1 1.2M15.5 15.5l2 2 4-4"/></svg>متابعة الطلاب<span class="cnt" id="followCnt" hidden></span></button>
     <button type="button" data-m="comp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v4.5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 3 3.6M17 6h2.5a2.5 2.5 0 0 1-3 3.6M12 13.5V17M8.5 20h7M9.5 17h5"/></svg>المسابقة الشهرية</button>
+    <button type="button" data-m="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>الإعدادات</button>
   </nav>
 
   <section class="steps no-print" aria-label="رفع الملفات">
@@ -823,6 +826,27 @@ details.certset summary{cursor:pointer;font-family:var(--display);font-weight:50
   </div>
 
 
+  <!-- ============ الإعدادات ============ -->
+  <div class="mod" id="modSet" hidden>
+    <section class="panel" aria-labelledby="setT1">
+      <div class="phead"><h2 id="setT1">بيانات المدرسة</h2><p>تظهر في ترويسة الشهادات والتقارير.</p></div>
+      <div class="compset">
+          <label for="cSchool">اسم المدرسة<input type="text" id="cSchool"></label>
+          <label for="cDept">السطر الثالث في الترويسة (اختياري)<input type="text" id="cDept" placeholder="مثل: الإدارة العامة للتعليم بالمنطقة"></label>
+          <div class="logoprev"><label class="btn" for="cLogo">شعار المدرسة (اختياري)</label><input type="file" id="cLogo" accept="image/*"><img id="cLogoImg" alt="الشعار" hidden><button class="btn ghost small" type="button" id="cLogoDel" hidden>إزالة</button></div>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="setT2">
+      <div class="phead"><h2 id="setT2">فريق المدرسة</h2><p>اكتب الاسم مرة واحدة ويُستخدم في كل الشهادات والتقارير. اترك الاسم فارغاً إن كان التوقيع باليد.</p></div>
+      <div id="staffList" class="signers"></div>
+      <div class="row"><button class="btn small" type="button" id="addStaff">إضافة شخص</button></div>
+    </section>
+    <section class="panel" aria-labelledby="setT3">
+      <div class="phead"><h2 id="setT3">الموقّعون على كل شهادة</h2><p>اختر حتى أربعة موقّعين لكل شهادة، بالترتيب من اليمين إلى اليسار كما تظهر في الشهادة.</p></div>
+      <div class="tablewrap"><table class="settbl"><thead><tr><th>الشهادة</th><th>الموقّع 1</th><th>الموقّع 2</th><th>الموقّع 3</th><th>الموقّع 4</th></tr></thead><tbody id="certSignBody"></tbody></table></div>
+    </section>
+  </div>
+
   <!-- ============ المسابقة الشهرية ============ -->
   <div class="mod" id="modComp" hidden>
     <section class="panel" id="compEmpty" hidden><div class="empty"><b>ارفع تقرير المنصة</b>المسابقة تُحسب من تقارير المنصة. ارفع تقرير بداية الشهر ثم تقرير نهايته، أو تقريراً واحداً لترتيب تراكمي.</div></section>
@@ -838,16 +862,13 @@ details.certset summary{cursor:pointer;font-family:var(--display);font-weight:50
         <label for="cFixed" id="cFixedWrap">الحد الأدنى للمهام<input type="number" id="cFixed" min="1" max="999" step="1"></label>
       </div>
       <details class="certset" id="certSet">
-        <summary>إعدادات الشهادة</summary>
+        <summary>إعدادات الشهادة (الفترة والخطوط)</summary>
         <div class="compset">
           <label for="cLabel">الفترة كما تظهر في الشهادة<input type="text" id="cLabel" placeholder="مثل: شهر أكتوبر 2026م"></label>
-          <label for="cSchool">اسم المدرسة<input type="text" id="cSchool"></label>
-          <label for="cDept">السطر الثالث في الترويسة (اختياري)<input type="text" id="cDept" placeholder="مثل: الإدارة العامة للتعليم بالمنطقة"></label>
           <label for="cFT">خط العنوان واسم الطالب<select id="cFT"></select></label>
           <label for="cFB">خط النص<select id="cFB"></select></label>
           <div class="fontprev" id="fontPrev"><span class="ft">شهادة تميّز</span><span class="fn">عبدالرحمن بن سليم المطيري</span><span class="fb">هذه الشهادة لتحقيقه المركز الأول على فصل أول متوسط 1 في الإنجاز على المنصة</span></div>
-          <div class="signers"><b style="font-size:14px">الموقّعون على الشهادة (من اليمين إلى اليسار)</b><div id="signerList" class="signers"></div><div class="row"><button class="btn small" type="button" id="addSigner">إضافة موقّع</button><span class="note">حتى أربعة موقّعين. اترك الاسم فارغاً إن كان التوقيع باليد.</span></div></div>
-          <div class="logoprev"><label class="btn" for="cLogo">شعار المدرسة (اختياري)</label><input type="file" id="cLogo" accept="image/*"><img id="cLogoImg" alt="الشعار" hidden><button class="btn ghost small" type="button" id="cLogoDel" hidden>إزالة</button></div>
+          <p class="note" style="grid-column:1/-1;margin:0">اسم المدرسة والشعار والموقّعون على الشهادة من <button type="button" class="btn small" data-go="set">الإعدادات</button></p>
         </div>
       </details>
     </section>
@@ -1924,19 +1945,6 @@ function renderCertSettings() {
   ensureFont(c.fTitle); ensureFont(c.fBody);
   const pv = $("fontPrev"); pv.querySelector(".ft").style.fontFamily = pv.querySelector(".fn").style.fontFamily = `"${c.fTitle}", serif`; pv.querySelector(".fb").style.fontFamily = `"${c.fBody}", serif`;
   pv.querySelector(".ft").style.fontWeight = pv.querySelector(".fn").style.fontWeight = "700";
-  const box = $("signerList");
-  if (box.contains(document.activeElement)) return;
-  box.innerHTML = "";
-  c.signers.forEach((sg, i) => {
-    const row = document.createElement("div"); row.className = "signer";
-    row.innerHTML = `<span class="num">${i + 1}</span><input type="text" aria-label="صفة الموقّع ${i + 1}" placeholder="الصفة، مثل: مسؤول المنصة"><input type="text" aria-label="اسم الموقّع ${i + 1}" placeholder="الاسم (اختياري)">`;
-    const [t, n] = row.querySelectorAll("input"); t.value = sg.t; n.value = sg.n;
-    t.onchange = () => { sg.t = S(t.value); save(); };
-    n.onchange = () => { sg.n = S(n.value); save(); };
-    if (c.signers.length > 1) { const del = document.createElement("button"); del.type = "button"; del.className = "btn ghost small"; del.textContent = "حذف"; del.onclick = () => { c.signers.splice(i, 1); save(); renderCertSettings(); }; row.append(del); }
-    box.append(row);
-  });
-  $("addSigner").disabled = c.signers.length >= 4;
 }
 const monthKey = (iso) => String(iso).slice(0, 7);
 const monthLabel = (k) => { try { return "شهر " + new Date(k + "-15T12:00:00").toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { month: "long", year: "numeric" }) + "م"; } catch (e) { return k; } };
@@ -2078,7 +2086,7 @@ function certHTML(w) {
   const where = w.kind === "honor" ? `على مستوى <b>الصف ${esc(w.g.g)}</b>` : `على <b>فصل ${esc(shortGrade(s.grade))} ${esc(s.cls)}</b>`;
   const rateTxt = w.body ? "" : (Math.round(w.r.rate * 10) / 10) % 1 === 0 ? String(Math.round(w.r.rate)) : fmt1(w.r.rate);
   const period = c.label || "";
-  const sg = (w.signers || c.signers || []).filter((x) => x.t || x.n);
+  const sg = (w.signers || signersFor("plat")).filter((x) => x.t || x.n);
   return `<div class="cert" style="--ct:'${c.fTitle}';--cb:'${c.fBody}'">
     <div class="pat" style="background-image:${PAT}"></div>
     <div class="frame"></div>
@@ -2133,7 +2141,6 @@ $("cBase").addEventListener("change", (e) => { C().base = e.target.value; save()
 $("cEnd").addEventListener("change", (e) => { C().end = e.target.value; save(); render(); });
 [["cTop", "top", 1, 20], ["cHonor", "honor", 1, 30], ["cFixed", "fixed", 1, 999]].forEach(([id, k, lo, hi]) => $(id).addEventListener("change", (e) => { const v = Math.round(+e.target.value); if (!(v >= lo && v <= hi)) { e.target.value = C()[k]; return; } C()[k] = v; save(); render(); }));
 $("cElig").addEventListener("change", (e) => { C().elig = e.target.value; save(); render(); });
-$("addSigner").onclick = () => { const c = C(); if (c.signers.length >= 4) return; c.signers.splice(Math.max(0, c.signers.length - 1), 0, { t: "", n: "" }); save(); renderCertSettings(); const ins = $("signerList").querySelectorAll(".signer input[aria-label^='صفة']"); const el = ins[Math.max(0, c.signers.length - 2)]; if (el) el.focus(); };
 $("cFT").addEventListener("change", (e) => { C().fTitle = e.target.value; save(); renderCertSettings(); });
 $("cFB").addEventListener("change", (e) => { C().fBody = e.target.value; save(); renderCertSettings(); });
 [["cLabel", "label"], ["cSchool", "school"], ["cDept", "dept"]].forEach(([id, k]) => $(id).addEventListener("change", (e) => { C()[k] = S(e.target.value); save(); render(); }));
@@ -2221,14 +2228,77 @@ function render() {
     tabs.append(b);
   });
   $("welcome").hidden = hasS;
-  $("modExc").hidden = !hasS || M !== "exc"; $("modPlat").hidden = !hasS || M !== "plat"; $("modFollow").hidden = !hasS || M !== "follow"; $("modComp").hidden = !hasS || M !== "comp"; $("modProj").hidden = !hasS || M !== "proj"; $("modGrades").hidden = !hasS || M !== "grades"; $("modAtt").hidden = !hasS || M !== "att"; $("modHonor").hidden = !hasS || M !== "honor"; $("modMsg").hidden = !hasS || M !== "msg"; document.body.classList.toggle("tmode", !!state.tmode);
+  $("modExc").hidden = !hasS || M !== "exc"; $("modPlat").hidden = !hasS || M !== "plat"; $("modFollow").hidden = !hasS || M !== "follow"; $("modComp").hidden = !hasS || M !== "comp"; $("modProj").hidden = !hasS || M !== "proj"; $("modGrades").hidden = !hasS || M !== "grades"; $("modAtt").hidden = !hasS || M !== "att"; $("modHonor").hidden = !hasS || M !== "honor"; $("modMsg").hidden = !hasS || M !== "msg"; $("modSet").hidden = M !== "set"; if (M === "set") $("welcome").hidden = true; document.body.classList.toggle("tmode", !!state.tmode);
   $("printhead").textContent = "";
   // follow-up count badge
   if (hasS && (er || pr || jr || gr || hasA)) { const F = followData(); const n = state.students.filter((s) => F.reasons(s).length).length; $("followCnt").textContent = n; $("followCnt").hidden = !n; } else $("followCnt").hidden = true;
+  if (M === "set") { renderSet(); $("topActions").hidden = true; return; }
   if (!hasS) { $("topActions").hidden = true; return; }
   if (M === "exc") renderExc(); else if (M === "plat") renderPlat(); else if (M === "comp") renderComp(); else if (M === "proj") renderProj(); else if (M === "grades") renderGrades(); else if (M === "att") renderAtt(); else if (M === "honor") renderHonor(); else if (M === "msg") renderMsg(); else renderFollow();
   $("topActions").hidden = !(M === "exc" ? er : M === "plat" ? pr : M === "comp" ? state.plat.length : M === "proj" ? jr : M === "grades" ? gr : M === "att" ? hasA : M === "honor" || M === "msg" ? false : (er || pr || jr || gr || hasA));
 }
+
+/* ================= الإعدادات: بيانات المدرسة والفريق والموقّعون ================= */
+const STAFF_DEF = [["lead", "مدير المدرسة"], ["dep", "وكيل شؤون الطلاب"], ["coun", "الموجه الطلابي"], ["plat", "مسؤول المنصة"], ["act", "رائد النشاط"]];
+const CERT_DEF = [["plat", "المنصة والمسابقة الشهرية", ["plat", "lead"]], ["beh", "السلوك المتميز", ["coun", "lead"]], ["att", "المواظبة والانضباط", ["coun", "lead"]], ["res", "التحصيل الدراسي", ["coun", "lead"]], ["proj", "المشاريع والبحوث", ["coun", "lead"]], ["all", "التميّز الشامل (التكريم)", ["coun", "lead"]], ["disc", "الانضباط 100%", ["coun", "lead"]]];
+function ST() {
+  if (!Array.isArray(state.staff)) {
+    const st = STAFF_DEF.map(([k, t]) => ({ k, t, n: "" })), by = (k) => st.find((p) => p.k === k);
+    by("coun").n = state.counselor || "";
+    const old = state.comp && Array.isArray(state.comp.signers) ? state.comp.signers : [], keys = [];
+    old.forEach((x, i) => {
+      const t = x.t || "", hit = /مدير|قائد/.test(t) ? by("lead") : /منص/.test(t) ? by("plat") : /موجه|مرشد/.test(t) ? by("coun") : /وكيل/.test(t) ? by("dep") : /نشاط/.test(t) ? by("act") : null;
+      if (hit) { if (x.n && !hit.n) hit.n = x.n; keys.push(hit.k); }
+      else if (t || x.n) { const k = "x" + i; st.push({ k, t: t || "موقّع", n: x.n || "" }); keys.push(k); }
+    });
+    state.staff = st;
+    if (!state.certSign) state.certSign = {};
+    if (keys.length && !state.certSign.plat) state.certSign.plat = keys.slice(0, 4);
+  }
+  if (!state.certSign || typeof state.certSign !== "object") state.certSign = {};
+  return state.staff;
+}
+const staffOf = (k) => ST().find((p) => p.k === k);
+const staffName = (k) => { const p = staffOf(k); return p ? p.n : ""; };
+const syncCoun = () => { const p = staffOf("coun"); if (p) p.n = state.counselor || ""; };
+function signersFor(type) {
+  const d = CERT_DEF.find((x) => x[0] === type) || CERT_DEF[1];
+  const keys = (ST(), state.certSign[type]) || d[2];
+  return keys.map(staffOf).filter(Boolean).map((p) => ({ t: p.t, n: p.n }));
+}
+function renderSet() {
+  const c = C(), setv = (id, v) => { const el = $(id); if (document.activeElement !== el) el.value = v || ""; };
+  setv("cSchool", c.school || state.school); setv("cDept", c.dept);
+  $("cLogoImg").hidden = $("cLogoDel").hidden = !c.logo; if (c.logo) $("cLogoImg").src = c.logo;
+  const st = ST(), box = $("staffList");
+  if (!box.contains(document.activeElement)) {
+    box.innerHTML = "";
+    st.forEach((p, i) => {
+      const row = document.createElement("div"); row.className = "signer";
+      row.innerHTML = `<span class="num">${i + 1}</span><input type="text" aria-label="الصفة" placeholder="الصفة"><input type="text" aria-label="الاسم" placeholder="الاسم">`;
+      const [t, n] = row.querySelectorAll("input"); t.value = p.t; n.value = p.n;
+      t.onchange = () => { p.t = S(t.value) || p.t; save(); renderSet(); };
+      n.onchange = () => { p.n = S(n.value); if (p.k === "coun") state.counselor = p.n; save(); };
+      if (!STAFF_DEF.some((d) => d[0] === p.k)) {
+        const del = document.createElement("button"); del.type = "button"; del.className = "btn ghost small"; del.textContent = "حذف";
+        del.onclick = () => { st.splice(i, 1); for (const k in state.certSign) state.certSign[k] = state.certSign[k].filter((x) => x !== p.k); save(); renderSet(); };
+        row.append(del);
+      }
+      box.append(row);
+    });
+  }
+  const opts = (v) => `<option value="">—</option>` + st.map((p) => `<option value="${esc(p.k)}"${p.k === v ? " selected" : ""}>${esc(p.t)}${p.n ? " (" + esc(p.n) + ")" : ""}</option>`).join("");
+  $("certSignBody").innerHTML = CERT_DEF.map(([k, label, def]) => {
+    const cur = state.certSign[k] || def;
+    return `<tr><td>${esc(label)}</td>${[0, 1, 2, 3].map((i) => `<td><select data-cs="${k}" data-i="${i}" aria-label="${esc(label)}: الموقّع ${i + 1}">${opts(cur[i] || "")}</select></td>`).join("")}</tr>`;
+  }).join("");
+  $("certSignBody").querySelectorAll("select").forEach((sel) => sel.onchange = () => {
+    const k = sel.dataset.cs, d = CERT_DEF.find((x) => x[0] === k)[2], cur = (state.certSign[k] || d).slice();
+    while (cur.length < 4) cur.push(""); cur[+sel.dataset.i] = sel.value;
+    state.certSign[k] = cur.filter(Boolean).filter((x, i, a) => a.indexOf(x) === i); save(); renderSet();
+  });
+}
+$("addStaff").onclick = () => { const st = ST(); st.push({ k: "x" + Date.now().toString(36), t: "موقّع جديد", n: "" }); save(); renderSet(); const ins = $("staffList").querySelectorAll("input"); if (ins.length) ins[ins.length - 2].select(); };
 
 /* ================= Uploads ================= */
 async function readSheets(file, msgId) {
@@ -2585,7 +2655,7 @@ $("mPdfR").onclick = () => {
     <table><thead><tr><th>المعلم</th><th>المادة</th><th>الرسائل</th><th>متابعة</th><th>تفوق</th><th>الطلاب</th></tr></thead><tbody>${D.sum.map((o) => `<tr><td>${esc(o.t)}</td><td>${esc(o.sb)}</td><td>${o.n}</td><td>${o.f}</td><td>${o.e}</td><td>${o.st}</td></tr>`).join("")}</tbody></table>
     <h2>سجل الرسائل</h2>
     <table><thead><tr><th style="width:13%">التاريخ</th><th style="width:15%">المعلم</th><th style="width:13%">المادة</th><th style="width:20%">الطالب</th><th style="width:12%">الفصل</th><th style="width:8%">النوع</th><th>الموضوع</th></tr></thead><tbody>${D.det.map((r) => `<tr><td>${esc(r.d)}</td><td>${esc(r.t)}</td><td>${esc(r.sb)}</td><td>${esc(r.n)}</td><td>${esc(r.c)}</td><td class="${r.k === "تفوق" ? "ex" : "fo"}">${r.k}</td><td>${esc(r.tp)}</td></tr>`).join("")}</tbody></table>
-    <div class="sg"><div>الموجه الطلابي<span>${esc(state.counselor || "")}</span></div><div>قائد المدرسة<span>${esc(((c.signers || []).find((x) => /مدير|قائد/.test(x.t || "")) || {}).n || "")}</span></div></div>
+    <div class="sg"><div>الموجه الطلابي<span>${esc(state.counselor || "")}</span></div><div>مدير المدرسة<span>${esc(staffName("lead"))}</span></div></div>
   </div>`;
   document.body.dataset.print = "msgrep";
   const done = () => { delete document.body.dataset.print; };
@@ -2652,8 +2722,7 @@ const hWhere = (s, sc2) => sc2 === "class" ? `على <b>فصل ${esc(shortGrade(
 function honorCert(r, sc2, cat) {
   const D = honorCache || honorData(), lab = D.H.label || "";
   const what = cat ? cat.cert : "التميّز الشامل (" + D.cats.map((c) => c.short).join(" · ") + ")";
-  const lead = (C().signers || []).filter((x) => /مدير|قائد/.test(x.t || ""));
-  return { signers: [{ t: "الموجه الطلابي", n: state.counselor || "" }].concat(lead.length ? lead : [{ t: "قائد المدرسة", n: "" }]), r: { s: r.s, rank: r.rank }, g: { g: r.s.grade }, kind: "x", sub: cat ? cat.cert : "الطالب المتميز", period: lab,
+  return { signers: signersFor(cat ? cat.k : "all"), r: { s: r.s, rank: r.rank }, g: { g: r.s.grade }, kind: "x", sub: cat ? cat.cert : "الطالب المتميز", period: lab,
     body: `هذه الشهادة لحصوله على <b>المركز ${ordinal(r.rank)}</b> ${hWhere(r.s, sc2)}<br>في ${esc(what)}${lab ? " خلال " + esc(lab) : ""}` };
 }
 function renderHonor() {
@@ -2693,9 +2762,9 @@ $("hPerfAll").onclick = () => perfSetAll(true);
 $("hPerfNone").onclick = () => perfSetAll(false);
 $("hPerfPrint").onclick = () => { document.body.dataset.print = "h100"; const done = () => { delete document.body.dataset.print; }; window.addEventListener("afterprint", done, { once: true }); window.print(); setTimeout(done, 1000); };
 $("hPerfCerts").onclick = () => {
-  const P = perfData(); if (!P) return; const lab = HS().label || "", lead = (C().signers || []).filter((x) => /مدير|قائد/.test(x.t || ""));
+  const P = perfData(); if (!P) return; const lab = HS().label || "";
   const list = P.units.filter((u) => !view.tab || u.g === view.tab).flatMap((u) => u.list).filter((s) => !P.off[s.sid]);
-  printCerts(list.map((s) => ({ signers: [{ t: "الموجه الطلابي", n: state.counselor || "" }].concat(lead.length ? lead : [{ t: "قائد المدرسة", n: "" }]), r: { s, rank: 1 }, g: { g: s.grade }, kind: "x", sub: "المواظبة والانضباط", period: lab, seal: ["انضباط", "100%"],
+  printCerts(list.map((s) => ({ signers: signersFor("disc"), r: { s, rank: 1 }, g: { g: s.grade }, kind: "x", sub: "المواظبة والانضباط", period: lab, seal: ["انضباط", "100%"],
     body: `هذه الشهادة لتحقيقه <b>نسبة انضباط <span class="pct">100%</span></b> دون غياب أو تأخر<br>في المواظبة والانضباط${lab ? " خلال " + esc(lab) : ""}` })));
 };
 $("hLabel").addEventListener("change", (e) => { HS().label = S(e.target.value); save(); render(); });
@@ -3515,7 +3584,7 @@ $("sdPhone").addEventListener("change", () => {
   if (!d && orig) $("sdPhone").value = showPhone(orig);
   save(); phoneNote(); render();
 });
-$("sdCoun").addEventListener("change", () => { state.counselor = S($("sdCoun").value); save(); refreshSend(false); prepFiles(); });
+$("sdCoun").addEventListener("change", () => { state.counselor = S($("sdCoun").value); syncCoun(); save(); refreshSend(false); prepFiles(); });
 $("sdApp").addEventListener("change", () => { state.waApp = $("sdApp").value; save(); });
 $("sdMsg").onclick = () => {
   const r = openChat($("sdText").value);
