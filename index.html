@@ -400,6 +400,19 @@ details.certset summary{cursor:pointer;font-family:var(--display);font-weight:50
 .cert .sig .n{min-height:6mm}
 .cert .date{margin-top:auto;font-size:12.5pt;color:#4b5a54;text-align:center;padding-bottom:3mm}
 .signers{display:flex;flex-direction:column;gap:8px;grid-column:1/-1}
+#absDlg{border:1px solid var(--line);border-radius:12px;padding:0;max-width:640px;width:calc(100% - 32px);background:var(--surface);color:var(--ink)}
+#absDlg::backdrop{background:rgba(0,0,0,.4)}
+#absDlg .absin{padding:18px;display:flex;flex-direction:column;gap:12px}
+#absDlg h2{margin:0}
+.absstep{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:8px}
+.absstep.ok{background:var(--surface);border-color:var(--accent)}
+.absstep b{display:block;font-size:14px}.absstep p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.absstep input[type=date]{font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--line);border-radius:6px}
+.abscard{display:none}
+@media print{body[data-print="abscard"]{padding:0;background:#fff}body[data-print="abscard"] .wrap,body[data-print="abscard"] .overlay,body[data-print="abscard"] .toast,body[data-print="abscard"] dialog{display:none!important}body[data-print="abscard"] #absCard{display:block}}
+.abscard h1{font-size:20px;text-align:center;margin:8px 0}.abscard .hd{display:flex;justify-content:space-between;font-size:13px}
+.abscard table{width:100%;border-collapse:collapse;margin-top:10px}.abscard th,.abscard td{border:1px solid #999;padding:6px 8px;text-align:right;font-size:13px}
+.abscard .sg{display:flex;justify-content:space-around;margin-top:40px;font-size:14px;text-align:center}.abscard .sg span{display:block;margin-top:30px}
 .settbl{width:100%;border-collapse:collapse}.settbl th,.settbl td{text-align:right;padding:8px;border-bottom:1px solid var(--line);font-size:14px}.settbl select{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:120px}
 #modSet .signer input{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .signer{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -511,7 +524,7 @@ details.certset summary{cursor:pointer;font-family:var(--display);font-weight:50
     </div>
     <div class="step off" id="stepA" data-for="att" hidden>
       <div class="stephead"><span class="num">2</span><h3>كشف الغياب والتأخر</h3></div>
-      <p id="sAtext">ملف Excel «الغياب والتأخر» من برنامج البصمة الجديد (يحوي تواريخ الغياب). وتقبل الأداة أيضاً تقارير PDF القديمة: «الأكثر غياباً» و«الحضور المبكر».</p>
+      <p id="sAtext">كشف الغياب من نور (تقرير كشف المتابعة للمخالفات، كما يُصدَّر) أو ملف Excel «الغياب والتأخر» من برنامج البصمة. وتقبل الأداة أيضاً تقارير PDF القديمة: «الأكثر غياباً» و«الحضور المبكر».</p>
       <div class="row">
         <label class="btn primary" for="f7" id="f7label">اختيار كشف الغياب</label>
         <input type="file" id="f7" accept=".xlsx,.xls,.pdf,application/pdf" multiple disabled>
@@ -670,7 +683,7 @@ details.certset summary{cursor:pointer;font-family:var(--display);font-weight:50
       <div class="phead"><h2 id="aSTitle">الطلاب</h2></div>
       <div class="toolbar no-print">
         <div class="search"><input id="aQ" type="search" placeholder="ابحث بالاسم أو رقم الطالب" aria-label="بحث"></div>
-        <label class="field" for="aF">عرض <select id="aF"><option value="need">عليهم إجراء غياب أو تأخر فوق الحد</option><option value="s1">غياب 3 – 4 أيام</option><option value="s2">غياب 5 – 9 أيام</option><option value="s3">غياب 10 أيام فأكثر</option><option value="cons">غياب 3 أيام متصلة فأكثر</option><option value="wd">نمط غياب في يوم محدد</option><option value="late">تأخر فوق الحد</option><option value="best">الأكثر انضباطاً (الأقل غياباً وتأخراً)</option><option value="none">غير موجودين في التقارير</option><option value="all">كل الطلاب</option></select></label>
+        <label class="field" for="aF">عرض <select id="aF"><option value="need">عليهم إجراء غياب أو تأخر فوق الحد</option><option value="s1">غياب 3 – 4 أيام</option><option value="s2">غياب 5 – 9 أيام</option><option value="s3">غياب 10 أيام فأكثر</option><option value="cons">غياب 3 أيام متصلة فأكثر</option><option value="most">الأكثر غياباً (بعذر وبدون عذر)</option><option value="exc">غياب بعذر 3 أيام فأكثر</option><option value="dep">قريبون من حد الحرمان أو تجاوزوه</option><option value="todo">عليهم إجراءات لم تُنفّذ</option><option value="wd">نمط غياب في يوم محدد</option><option value="late">تأخر فوق الحد</option><option value="best">الأكثر انضباطاً (الأقل غياباً وتأخراً)</option><option value="none">غير موجودين في التقارير</option><option value="all">كل الطلاب</option></select></label>
       </div>
       <div class="finfo" id="aInfo"></div>
       <div class="tbox"><table class="stable"><thead id="aSThead"></thead><tbody id="aSRows"></tbody></table></div>
@@ -831,6 +844,7 @@ details.certset summary{cursor:pointer;font-family:var(--display);font-weight:50
     <section class="panel" aria-labelledby="setT1">
       <div class="phead"><h2 id="setT1">بيانات المدرسة</h2><p>تظهر في ترويسة الشهادات والتقارير.</p></div>
       <div class="compset">
+          <label for="yDays">عدد أيام الدراسة في العام (لحساب حد الحرمان 10%)<input type="number" id="yDays" min="30" max="250" step="1"></label>
           <label for="cSchool">اسم المدرسة<input type="text" id="cSchool"></label>
           <label for="cDept">السطر الثالث في الترويسة (اختياري)<input type="text" id="cDept" placeholder="مثل: الإدارة العامة للتعليم بالمنطقة"></label>
           <div class="logoprev"><label class="btn" for="cLogo">شعار المدرسة (اختياري)</label><input type="file" id="cLogo" accept="image/*"><img id="cLogoImg" alt="الشعار" hidden><button class="btn ghost small" type="button" id="cLogoDel" hidden>إزالة</button></div>
@@ -966,6 +980,14 @@ details.certset summary{cursor:pointer;font-family:var(--display);font-weight:50
 <div id="msgRep" aria-hidden="true"></div>
 <div class="overlay" id="certView" hidden role="dialog" aria-modal="true" aria-label="معاينة الشهادة"><div class="ovbar"><button class="btn primary" type="button" id="certPrint">طباعة الشهادة</button><button class="btn" type="button" id="certClose">إغلاق</button></div><div class="ovbody"><div class="certscale" id="certScale"></div></div></div>
 
+<dialog id="absDlg" aria-labelledby="absDlgT">
+  <div class="absin">
+    <div class="row" style="justify-content:space-between"><h2 id="absDlgT">إجراءات الغياب</h2><button class="btn small" type="button" id="absClose">إغلاق</button></div>
+    <div id="absBody"></div>
+    <div class="row"><button class="btn primary" type="button" id="absPrint">طباعة بطاقة الإجراءات</button></div>
+  </div>
+</dialog>
+<div id="absCard" class="abscard"></div>
 <script>
 "use strict";
 /* ================= Excel readers (no external libraries) ================= */
@@ -1267,7 +1289,7 @@ function parseExcellence(sheets) {
     const h = findHeader(sh.rows, (cells) => {
       const f = (re) => cells.find((x) => re.test(x.t));
       const name = f(NAME_RE), pts = f(/مقدار|الدرجة|الدرجات|النقاط/);
-      if (!name || !pts) return null;
+      if (!name || !pts || f(/المخالفة|الخصم/)) return null;
       return { name: name.c, pts: pts.c, type: (f(/نوع/) || {}).c, date: (f(/تاريخ/) || {}).c, sid: (f(/رقم الطالب|رقم الهوية|السجل المدني/) || {}).c };
     });
     if (!h) continue; found = true;
@@ -2209,7 +2231,7 @@ function render() {
   const ar = attCur();
   $("stepA").classList.toggle("off", !hasS); $("f7").disabled = !hasS; $("stepA").classList.toggle("done", !!(ar.ab || ar.ea));
   if (ar.ab || ar.ea) { $("sAtext").innerHTML = `<span class="state">${[ar.ab && "الغياب: " + esc(attRange(ar.ab)), ar.ea && "الحضور المبكر: " + esc(attRange(ar.ea))].filter(Boolean).join(" · ")}</span>`; $("f7label").textContent = "رفع تقارير أحدث"; }
-  else { $("sAtext").textContent = "ملف Excel «الغياب والتأخر» من برنامج البصمة الجديد (يحوي تواريخ الغياب). وتقبل الأداة أيضاً تقارير PDF القديمة: «الأكثر غياباً» و«الحضور المبكر»."; $("f7label").textContent = "اختيار تقارير PDF"; }
+  else { $("sAtext").textContent = "كشف الغياب من نور (تقرير كشف المتابعة للمخالفات، كما يُصدَّر) أو ملف Excel «الغياب والتأخر» من برنامج البصمة. وتقبل الأداة أيضاً تقارير PDF القديمة: «الأكثر غياباً» و«الحضور المبكر»."; $("f7label").textContent = "اختيار تقارير PDF"; }
   $("srcAtt").innerHTML = ar.ab || ar.ea ? `<span class="ok">✓</span> المواظبة: ${esc(attRange(ar.ab || ar.ea))}` : `<span class="no">!</span> لم تُرفع تقارير الغياب <button type="button" class="btn small" data-go="att">رفعها</button>`;
   const hasA = !!(ar.ab || ar.ea);
   $("stepF").classList.toggle("done", !!(er || pr || jr || gr || hasA));
@@ -2268,7 +2290,7 @@ function signersFor(type) {
 }
 function renderSet() {
   const c = C(), setv = (id, v) => { const el = $(id); if (document.activeElement !== el) el.value = v || ""; };
-  setv("cSchool", c.school || state.school); setv("cDept", c.dept);
+  setv("cSchool", c.school || state.school); setv("cDept", c.dept); setv("yDays", yearDays());
   $("cLogoImg").hidden = $("cLogoDel").hidden = !c.logo; if (c.logo) $("cLogoImg").src = c.logo;
   const st = ST(), box = $("staffList");
   if (!box.contains(document.activeElement)) {
@@ -2298,7 +2320,38 @@ function renderSet() {
     state.certSign[k] = cur.filter(Boolean).filter((x, i, a) => a.indexOf(x) === i); save(); renderSet();
   });
 }
+$("yDays").addEventListener("change", (e) => { const v = Math.round(+e.target.value); if (v >= 30 && v <= 250) { state.yearDays = v; save(); } e.target.value = yearDays(); });
 $("addStaff").onclick = () => { const st = ST(); st.push({ k: "x" + Date.now().toString(36), t: "موقّع جديد", n: "" }); save(); renderSet(); const ins = $("staffList").querySelectorAll("input"); if (ins.length) ins[ins.length - 2].select(); };
+
+/* ================= بطاقة إجراءات الغياب ================= */
+let absSid = null;
+function absCtx(sid) { const s = state.students.find((x) => x.sid === sid); if (!s) return null; const am = attMaps(attCur()), a = attOf(am, sid); return a ? { s, a } : null; }
+function openAbsAct(sid) {
+  const c = absCtx(sid); if (!c) return; absSid = sid; const { s, a } = c;
+  const L = absSteps(s, a), today = new Date().toISOString().slice(0, 10);
+  $("absDlgT").textContent = "إجراءات الغياب · " + s.name;
+  $("absBody").innerHTML = `<p class="muted" style="margin:0">${esc(s.grade)} / ${esc(s.cls)} · بدون عذر: <b>${a.absent}</b> (يُحسم ${degW(a.absent)} من المواظبة) · بعذر: <b>${a.absExc || 0}</b>${a.streak >= 3 ? ` · أطول غياب متصل: <b>${a.streak}</b> أيام` : ""} · حد الحرمان: ${depLimit()} يوماً بدون عذر</p>` +
+    L.map((x) => `<label class="absstep${x.done ? " ok" : ""}"><input type="checkbox" data-k="${x.k}"${x.done ? " checked" : ""}><span style="flex:1"><b>${esc(x.t)}</b><p>${esc(x.act)}.</p></span><input type="date" data-d="${x.k}" value="${x.done || today}"${x.done ? "" : " hidden"} aria-label="تاريخ التنفيذ"></label>`).join("") +
+    `<p class="note" style="margin:0">وفق قواعد السلوك والمواظبة لطلبة التعليم العام، الإصدار الخامس 1447هـ (المواد 31 و33 و34). يُحفظ ما تحدده في هذا المتصفح فقط.</p>`;
+  const set = (k, v) => { state.absAct = state.absAct || {}; const m = state.absAct[sid] = state.absAct[sid] || {}; if (v) m[k] = v; else delete m[k]; save(); };
+  $("absBody").querySelectorAll("input[type=checkbox]").forEach((cb) => cb.onchange = () => { const d = $("absBody").querySelector(`[data-d="${cb.dataset.k}"]`); d.hidden = !cb.checked; cb.closest(".absstep").classList.toggle("ok", cb.checked); set(cb.dataset.k, cb.checked ? d.value || today : ""); render(); });
+  $("absBody").querySelectorAll("input[type=date]").forEach((d) => d.onchange = () => { if (d.value) { set(d.dataset.d, d.value); render(); } });
+  if (!$("absDlg").open) $("absDlg").showModal();
+}
+$("absClose").onclick = () => $("absDlg").close();
+$("absPrint").onclick = () => {
+  const c = absCtx(absSid); if (!c) return; const { s, a } = c, L = absSteps(s, a), cf = C(), school = cf.school || state.school || "";
+  const nm = (k) => esc(staffName(k));
+  $("absCard").innerHTML = `<div class="hd"><div>المملكة العربية السعودية<br>وزارة التعليم${cf.dept ? "<br>" + esc(cf.dept) : ""}<br>${esc(school)}</div><div>${state.year ? "العام الدراسي " + esc(state.year) : ""}<br>التاريخ: ${esc(hijriToday())}</div></div>
+    <h1>بطاقة متابعة إجراءات الغياب</h1>
+    <table><tr><th>اسم الطالب</th><td>${esc(s.name)}</td><th>الصف / الفصل</th><td>${esc(s.grade)} / ${esc(s.cls)}</td></tr>
+    <tr><th>الغياب بدون عذر</th><td>${a.absent} ${a.absent ? "(يُحسم " + degW(a.absent) + ")" : ""}</td><th>الغياب بعذر</th><td>${a.absExc || 0}</td></tr>
+    <tr><th>أطول غياب متصل بدون عذر</th><td>${a.streak || 0}</td><th>حد الحرمان</th><td>${depLimit()} يوماً بدون عذر</td></tr></table>
+    <table><thead><tr><th style="width:5%">م</th><th style="width:22%">الحالة</th><th>الإجراء وفق القواعد</th><th style="width:16%">تاريخ التنفيذ</th></tr></thead><tbody>${L.length ? L.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.t)}</td><td>${esc(x.act)}</td><td>${x.done ? esc(isoDmy(x.done)) : ""}</td></tr>`).join("") : `<tr><td colspan="4">لا يستحق إجراءً حتى الآن</td></tr>`}</tbody></table>
+    <p style="font-size:12px">المرجع: قواعد السلوك والمواظبة لطلبة التعليم العام، الإصدار الخامس 1447هـ.</p>
+    <div class="sg"><div>الموجه الطلابي<span>${nm("coun")}</span></div><div>وكيل شؤون الطلاب<span>${nm("dep")}</span></div><div>مدير المدرسة<span>${nm("lead")}</span></div></div>`;
+  document.body.dataset.print = "abscard"; window.print(); setTimeout(() => { delete document.body.dataset.print; }, 500);
+};
 
 /* ================= Uploads ================= */
 async function readSheets(file, msgId) {
@@ -2451,7 +2504,7 @@ wire("f1", "step1", uploadStudents); wire("f2", "step2", uploadExc); wire("f4", 
 $("aQ").addEventListener("input", (e) => { view.qA = e.target.value; render(); });
 $("aF").addEventListener("change", (e) => { view.pfA = e.target.value; render(); });
 $("lTh").addEventListener("change", (e) => { const v = Math.round(+e.target.value); if (v >= 1 && v <= 99) { state.lateTh = v; save(); } render(); });
-$("aSRows").addEventListener("click", (e) => { const b = e.target.closest("[data-send]"); if (b) openSend(b.dataset.send); });
+$("aSRows").addEventListener("click", (e) => { const b = e.target.closest("[data-send]"); if (b) openSend(b.dataset.send); const c = e.target.closest("[data-act]"); if (c) openAbsAct(c.dataset.act); });
 $("gQ").addEventListener("input", (e) => { view.qG = e.target.value; render(); });
 $("gF").addEventListener("change", (e) => { view.pfG = e.target.value; render(); });
 $("gTh").addEventListener("change", (e) => { const v = Math.round(+e.target.value); if (v >= 1 && v <= 99) { state.gradeTh = v; save(); } render(); });
@@ -2805,6 +2858,27 @@ const CONS_ACT = "مخاطبة الجهات ذات الاختصاص مباشرة
 const consTag = (n) => n >= 3 ? `<span class="tag st3" title="${esc(CONS_ACT)}">${n} أيام متصلة</span>` : "";
 const absStage = (n) => n == null ? 0 : n >= 10 ? 3 : n >= 5 ? 2 : n >= 3 ? 1 : 0;
 const stTag = (st) => st ? `<span class="tag st${st}" title="${esc(ABS_ST[st].act)}">${ABS_ST[st].short}</span>` : "";
+
+/* إجراءات الغياب بعذر (المادة 33) وحد الحرمان وحسم المواظبة (المادتان 31 و34) */
+const EXC_ST = [null,
+  { d: 3, short: "3 أيام بعذر", act: "إعداد خطة تعلم للطالب لتعويض ما فاته في أيام الغياب ومتابعة تنفيذها" },
+  { d: 5, short: "5 أيام بعذر", act: "استدعاء ولي الأمر لمناقشة أسباب تكرار الغياب ومتابعة خطة التعلم" },
+  { d: 10, short: "10 أيام بعذر", act: "إحالة الطالب إلى لجنة التوجيه الطلابي لدراسة حالته" }];
+const excStage = (n) => !n ? 0 : n >= 10 ? 3 : n >= 5 ? 2 : n >= 3 ? 1 : 0;
+const excTag = (st) => st ? `<span class="tag st1" title="${esc(EXC_ST[st].act)}">${EXC_ST[st].short}</span>` : "";
+const yearDays = () => +state.yearDays > 0 ? +state.yearDays : 180;
+const depLimit = () => Math.ceil(yearDays() * 0.1);
+const depTag = (n) => n > depLimit() ? `<span class="tag st3" title="تجاوز 10% من أيام العام الدراسي (${depLimit()} يوماً)">تجاوز حد الحرمان</span>` : n >= depLimit() / 2 ? `<span class="tag st2" title="حد الحرمان ${depLimit()} يوماً بدون عذر (10% من ${yearDays()} يوماً دراسياً)">قريب من الحرمان</span>` : "";
+/* الإجراءات المستحقة لطالب حسب غيابه، مع ما سُجّل منها في هذا المتصفح */
+function absSteps(s, a) {
+  const done = (state.absAct || {})[s.sid] || {}, L = [];
+  for (let k = 1; k <= absStage(a.absent); k++) L.push({ k: "u" + k, t: "بدون عذر · " + ABS_ST[k].short, act: ABS_ST[k].act });
+  if ((a.streak || 0) >= 3) L.push({ k: "c", t: `بدون عذر · ${a.streak} أيام متصلة`, act: CONS_ACT });
+  for (let k = 1; k <= excStage(a.absExc || 0); k++) L.push({ k: "e" + k, t: "بعذر · " + EXC_ST[k].short.replace(" بعذر", ""), act: EXC_ST[k].act });
+  L.forEach((x) => { x.done = done[x.k] || ""; });
+  return L;
+}
+const actCell = (s, a) => { const L = absSteps(s, a); if (!L.length) return `<span class="np">—</span>`; const n = L.filter((x) => x.done).length; return `<button type="button" class="btn small" data-act="${esc(s.sid)}">${n}/${L.length} منفّذ</button>`; };
 const degW = (n) => n === 1 ? "درجة واحدة" : n === 2 ? "درجتان" : n >= 3 && n <= 10 ? n + " درجات" : n + " درجة";
 const dayW = (n) => n === 1 ? "يوماً واحداً" : n === 2 ? "يومين" : n >= 3 && n <= 10 ? n + " أيام" : n + " يوماً";
 async function parseAttPdf(file) {
@@ -2852,6 +2926,47 @@ async function parseAttPdf(file) {
 /* ---- كشف Excel من برنامج البصمة الجديد (مع تواريخ الغياب) ---- */
 const WD = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
 const isoDmy = (d) => d ? d.split("-").reverse().join("/") : "";
+/* كشف المخالفات من نور (StudentViolationStatistics) بعد تصفيته على الغياب: تاريخ المخالفة | مقدار الخصم | نوع المخالفة | اسم الطالب */
+function parseNoorAbs(sheets) {
+  for (const sh of sheets) {
+    const R = sh.rows; let hr = -1, C = null;
+    for (let r = 0; r < Math.min(R.length, 30) && hr < 0; r++) {
+      const row = R[r] || [], idx = (re) => row.findIndex((v) => re.test(S(v)));
+      const n = idx(/^(إسم|اسم) الطالب$/), t = idx(/^نوع المخالفة$/), d = idx(/^تاريخ المخالفة$/);
+      if (n >= 0 && t >= 0) { hr = r; C = { n, t, d, id: idx(/رقم الطالب|رقم الهوية|السجل المدني/), g: idx(/^الصف$/), c: idx(/^الفصل$/) }; }
+    }
+    if (hr < 0) continue;
+    const by = new Map(); let any = 0, minG = "", maxG = "", minH = "", maxH = "";
+    for (let r = hr + 1; r < R.length; r++) {
+      const row = R[r] || [], name = S(row[C.n]), type = S(row[C.t]);
+      if (!name || !/[؀-ۿ]/.test(name) || !/غياب/.test(type)) continue;
+      any++;
+      const exc = !/بدون|دون عذر|غير مقبول/.test(type) && /بعذر/.test(type);
+      const dt = C.d >= 0 ? parseDate(S(row[C.d])) : null;
+      const k = (C.id >= 0 && cleanId(row[C.id])) || norm(name);
+      const o = by.get(k) || { id: C.id >= 0 ? cleanId(row[C.id]) : "", n: name, grade: C.g >= 0 ? S(row[C.g]) : "", cls: C.c >= 0 ? S(row[C.c]) : "", absent: 0, absExc: 0, late: 0, lateExc: 0, present: null, noor: true, dates: [], excDates: [] };
+      if (exc) o.absExc++; else o.absent++;
+      if (dt && dt.g) { (exc ? o.excDates : o.dates).push(dt.g); if (!minG || dt.g < minG) { minG = dt.g; minH = dt.h; } if (!maxG || dt.g > maxG) { maxG = dt.g; maxH = dt.h; } }
+      by.set(k, o);
+    }
+    if (!any) return { kind: "empty" };
+    /* الأيام المتصلة: أيام الدراسة من الأحد إلى الخميس، فالخميس يتصل بالأحد */
+    const nextSchool = (iso) => { const d = new Date(iso + "T12:00:00Z"); do d.setUTCDate(d.getUTCDate() + 1); while (d.getUTCDay() === 5 || d.getUTCDay() === 6); return d.toISOString().slice(0, 10); };
+    const rows = Array.from(by.values());
+    rows.forEach((r) => {
+      r.dates = Array.from(new Set(r.dates)).sort(); r.excDates = Array.from(new Set(r.excDates)).sort();
+      if (r.dates.length) {
+        let best = 1, cur = 1; for (let i = 1; i < r.dates.length; i++) { if (nextSchool(r.dates[i - 1]) === r.dates[i]) { cur++; best = Math.max(best, cur); } else cur = 1; }
+        r.streak = best; r.last = r.dates[r.dates.length - 1];
+        const cnt = [0, 0, 0, 0, 0, 0, 0]; r.dates.forEach((d) => cnt[new Date(d + "T12:00:00Z").getUTCDay()]++);
+        const top = cnt.indexOf(Math.max(...cnt)); if (r.dates.length >= 4 && cnt[top] >= 3 && cnt[top] / r.dates.length >= 0.4) r.wd = WD[top];
+      } else delete r.dates;
+      if (!r.excDates.length) delete r.excDates;
+    });
+    return { kind: "abs", src: "noor", from: minH || isoDmy(minG), to: maxH || isoDmy(maxG), days: null, hasDates: C.d >= 0, sdCount: 0, rows };
+  }
+  return null;
+}
 function parseAttXlsx(sheets) {
   for (const sh of sheets) {
     const R = sh.rows; let hr = -1, C = null;
@@ -2887,7 +3002,7 @@ function parseAttXlsx(sheets) {
   return null;
 }
 const attRange = (r) => r ? (r.from && r.to ? `${r.from} – ${r.to}` : gDate(r.at)) : "";
-const attLabel = (r) => (r.src === "xlsx" ? "كشف الغياب والتأخر" : r.kind === "abs" ? "الأكثر غياباً" : "الحضور المبكر") + " · " + attRange(r);
+const attLabel = (r) => (r.src === "noor" ? "كشف الغياب من نور" : r.src === "xlsx" ? "كشف الغياب والتأخر" : r.kind === "abs" ? "الأكثر غياباً" : "الحضور المبكر") + " · " + attRange(r);
 const attCur = () => { const L = state.att || []; return { ab: L.find((r) => r.id === state.attAbs) || null, ea: L.find((r) => r.id === state.attEarly) || null }; };
 const absTh = () => 3, lateTh = () => state.lateTh || 5;
 function attMatchOne(rep) {
@@ -2901,8 +3016,11 @@ function attMatchOne(rep) {
 }
 function attMaps(ac) { const a = ac.ab ? attMatchOne(ac.ab) : null, e = ac.ea ? attMatchOne(ac.ea) : null; return { ac, a, e }; }
 function attOf(am, sid) {
-  const a = am.a ? am.a.bySid.get(sid) : null, e = am.e ? am.e.bySid.get(sid) : null;
+  const noor = !!(am.ac && am.ac.ab && am.ac.ab.src === "noor");
+  let a = am.a ? am.a.bySid.get(sid) : null; const e = am.e ? am.e.bySid.get(sid) : null;
+  if (!a && noor && state.students.some((s) => s.sid === sid)) a = { absent: 0, absExc: 0, noor: true };
   if (!a && !e) return null;
+  if (a && a.noor) return { absent: a.absent, absExc: a.absExc || 0, late: null, days: null, pct: null, time: e ? e.time : null, src: "a", noor: true, streak: a.streak || 0, wd: a.wd || "", last: a.last || "", dates: a.dates || null, excDates: a.excDates || null };
   const tot = a ? (a.present || 0) + (a.absent || 0) + (a.absExc || 0) + (a.late || 0) + (a.lateExc || 0) : null;
   return { absent: a ? a.absent : e.absent, absExc: a ? a.absExc || 0 : 0, late: a ? (a.late || 0) + (a.lateExc || 0) : null, days: tot, pct: a && tot ? 100 * ((a.present || 0) + (a.late || 0) + (a.lateExc || 0)) / tot : null, time: e ? e.time : null, src: a ? "a" : "e", streak: a ? a.streak || 0 : 0, wd: a ? a.wd || "" : "", last: a ? a.last || "" : "", dates: a ? a.dates || null : null };
 }
@@ -2917,15 +3035,17 @@ function renderAtt() {
     (id) => { const r = state.att.find((x) => x.id === id); if (r.kind === "abs") state.attAbs = id; else state.attEarly = id; },
     (id) => { const r = state.att.find((x) => x.id === id); state.att = state.att.filter((x) => x.id !== id); const last = (k) => { const l = state.att.filter((x) => x.kind === k); return l.length ? l[l.length - 1].id : null; }; if (state.attAbs === id) state.attAbs = last("abs"); if (state.attEarly === id) state.attEarly = last("early"); void r; });
   if (!has) return;
-  $("lTh").value = lateTh();
+  const fp = !!ac.ab && ac.ab.src !== "noor", nr = !!ac.ab && ac.ab.src === "noor";
+  $("lTh").value = lateTh(); $("lTh").closest(".ctrl").hidden = !!(ac.ab && ac.ab.src === "noor");
   const am = attMaps(ac), classes = attClasses(am), order = gradeOrder();
   const tot = attDerive(sumRaw(classes.filter((c) => !view.tab || c.grade === view.tab)));
   $("aTitle").textContent = view.tab ? "المواظبة · " + shortGrade(view.tab) : "المواظبة حسب الصف والفصل";
-  $("aMeta").textContent = [ac.ab && "الغياب والتأخر: " + attRange(ac.ab) + (ac.ab.days ? ` (${ac.ab.days} يوماً دراسياً)` : ""), ac.ea && "وقت الحضور: " + attRange(ac.ea)].filter(Boolean).join(" · ");
+  $("aMeta").textContent = [ac.ab && (nr ? "الغياب من نور: " : "الغياب والتأخر: ") + attRange(ac.ab) + (ac.ab.days ? ` (${ac.ab.days} يوماً دراسياً)` : ""), ac.ea && "وقت الحضور: " + attRange(ac.ea)].filter(Boolean).join(" · ");
   $("aSum").innerHTML = `
-    ${ac.ab ? `<div><b>${tot.pn ? fmt1(tot.pr) + "%" : "—"}</b><span>متوسط نسبة الحضور</span></div>` : ""}
+    ${fp ? `<div><b>${tot.pn ? fmt1(tot.pr) + "%" : "—"}</b><span>متوسط نسبة الحضور</span></div>` : ""}
     <div class="red"><b>${tot.ab}</b><span>عليهم إجراء غياب (3 أيام فأكثر)</span></div>
-    ${ac.ab ? `<div><b>${tot.lt}</b><span>تأخروا ${lateTh()} أيام فأكثر</span></div>` : ""}
+    ${nr ? (() => { const am0 = attMaps(ac), sc = state.students.filter((x) => !view.tab || x.grade === view.tab).map((x) => attOf(am0, x.sid)).filter(Boolean); return `<div><b>${sc.filter((x) => (x.absExc || 0) >= 3).length}</b><span>غياب بعذر 3 أيام فأكثر</span></div><div><b>${sc.filter((x) => x.absent >= depLimit() / 2).length}</b><span>قريبون من حد الحرمان (${depLimit()} يوماً)</span></div>`; })() : ""}
+    ${fp ? `<div><b>${tot.lt}</b><span>تأخروا ${lateTh()} أيام فأكثر</span></div>` : ""}
     <div><b>${fmt1(tot.avgAbs)}</b><span>متوسط أيام الغياب للطالب</span></div>
     ${tot.miss ? `<div><b>${tot.miss}</b><span>غير موجودين في التقارير</span></div>` : ""}`;
   const hasD = !!(ac.ab && ac.ab.hasDates);
@@ -2933,11 +3053,11 @@ function renderAtt() {
     (hasD ? `<div class="stg cons"><span class="n">${tot.cons}</span><b>3 أيام متصلة فأكثر</b>${esc(CONS_ACT)}.</div>` : "") +
     `<p class="src">الإجراءات وفق قواعد السلوك والمواظبة للغياب دون عذر، والغياب بعذر له إجراءات مختلفة.${hasD ? " الغياب المتصل محسوب من تواريخ الغياب على أيام الدراسة الفعلية." : " والغياب 3 أيام متصلة فأكثر يستوجب مخاطبة الجهات المختصة دون انتظار 10 أيام، وهذا لا يظهر في التقرير فراجعه في سجل الطالب."}</p>`;
   groupedTable({ head: "aThead", body: "aRows", foot: "aFoot", scroll: "aStud" }, classes, {
-    head: `<th class="n">الطلاب</th>${ac.ab ? `<th>متوسط نسبة الحضور</th>` : ""}<th class="n">متوسط أيام الغياب</th><th class="n gc">3 – 4 أيام</th><th class="n gc">5 – 9</th><th class="n gc">10 فأكثر</th>${ac.ab ? `<th class="n">تأخر فوق الحد</th>` : ""}`,
-    cols: 5 + (ac.ab ? 2 : 0), derive: attDerive, sortKey: (d) => ac.ab ? d.pr : -d.avgAbs, rank: true,
-    cells: (d, gd) => `<td class="n">${d.n}${d.miss ? `<span class="np"> · ${d.miss} ليسوا في التقرير</span>` : ""}</td>${ac.ab ? `<td>${d.pn ? bar(d.pr, gd && d.pr < gd.pr ? "low" : "") : `<span class="np">—</span>`}</td>` : ""}<td class="n">${fmt1(d.avgAbs)}</td><td class="n gc">${d.s1}</td><td class="n gc hot">${d.s2}</td><td class="n gc hot">${d.s3}</td>${ac.ab ? `<td class="n">${d.lt}</td>` : ""}`
+    head: `<th class="n">الطلاب</th>${fp ? `<th>متوسط نسبة الحضور</th>` : ""}<th class="n">متوسط أيام الغياب</th><th class="n gc">3 – 4 أيام</th><th class="n gc">5 – 9</th><th class="n gc">10 فأكثر</th>${fp ? `<th class="n">تأخر فوق الحد</th>` : ""}`,
+    cols: 5 + (fp ? 2 : 0), derive: attDerive, sortKey: (d) => fp ? d.pr : -d.avgAbs, rank: true,
+    cells: (d, gd) => `<td class="n">${d.n}${d.miss ? `<span class="np"> · ${d.miss} ليسوا في التقرير</span>` : ""}</td>${fp ? `<td>${d.pn ? bar(d.pr, gd && d.pr < gd.pr ? "low" : "") : `<span class="np">—</span>`}</td>` : ""}<td class="n">${fmt1(d.avgAbs)}</td><td class="n gc">${d.s1}</td><td class="n gc hot">${d.s2}</td><td class="n gc hot">${d.s3}</td>${fp ? `<td class="n">${d.lt}</td>` : ""}`
   });
-  $("aNote").textContent = (ac.ab && ac.ab.src === "xlsx" ? "الغياب والتأخر من كشف برنامج البصمة" : "الغياب والتأخر من تقرير «الأكثر غياباً»") + (ac.ea ? "، ومتوسط وقت الحضور من تقرير «الحضور المبكر»" : "") + (ac.ab && ac.ab.src === "xlsx" ? ". المطابقة بالاسم والصف والفصل. قف على عدد أيام الغياب لترى تواريخه." : ". المطابقة برقم السجل المدني ثم بالاسم.") + (!ac.ab && ac.ea ? " أيام الغياب هنا من تقرير الحضور المبكر لأن تقرير الغياب لم يُرفع." : "");
+  $("aNote").textContent = (nr ? "الغياب من كشف نور (بعذر وبدون عذر). الغياب المتصل محسوب على أيام الدراسة من الأحد إلى الخميس، ولا يعرف الإجازات الرسمية" : ac.ab && ac.ab.src === "xlsx" ? "الغياب والتأخر من كشف برنامج البصمة" : "الغياب والتأخر من تقرير «الأكثر غياباً»") + (ac.ea ? "، ومتوسط وقت الحضور من تقرير «الحضور المبكر»" : "") + (ac.ab && ac.ab.src === "xlsx" ? ". المطابقة بالاسم والصف والفصل. قف على عدد أيام الغياب لترى تواريخه." : ". المطابقة برقم السجل المدني ثم بالاسم.") + (!ac.ab && ac.ea ? " أيام الغياب هنا من تقرير الحضور المبكر لأن تقرير الغياب لم يُرفع." : "");
   const bad = [].concat(am.a ? am.a.bad : [], am.e ? am.e.bad : []).filter((r, i, A) => A.findIndex((q) => q.id === r.id) === i), iss = $("aIssues");
   iss.hidden = !bad.length;
   if (bad.length) {
@@ -2950,28 +3070,31 @@ function renderAtt() {
   const nq = norm(view.qA), qd = view.qA.replace(/\D/g, "").replace(/^0+/, ""), f = view.pfA;
   const A = new Map(scope.map((s) => [s.sid, attOf(am, s.sid)]));
   const isAbs = (a) => !!a && (a.absent >= absTh() || a.streak >= 3), isLate = (a) => !!a && a.late != null && a.late >= lateTh();
-  const fit = (s) => { const a = A.get(s.sid); return f === "all" ? true : f === "none" ? !a : f === "best" ? !!a : /^s\d$/.test(f) ? !!a && absStage(a.absent) === +f[1] : f === "cons" ? !!a && a.streak >= 3 : f === "wd" ? !!a && !!a.wd : f === "late" ? isLate(a) : isAbs(a) || isLate(a); };
+  const fit = (s) => { const a = A.get(s.sid); return f === "all" ? true : f === "none" ? !a : f === "best" ? !!a : /^s\d$/.test(f) ? !!a && absStage(a.absent) === +f[1] : f === "cons" ? !!a && a.streak >= 3 : f === "most" ? !!a && (a.absent + (a.absExc || 0)) > 0 : f === "exc" ? !!a && (a.absExc || 0) >= 3 : f === "dep" ? !!a && a.absent >= depLimit() / 2 : f === "todo" ? !!a && absSteps(s, a).some((x) => !x.done) : f === "wd" ? !!a && !!a.wd : f === "late" ? isLate(a) : isAbs(a) || isLate(a); };
   const disc = (a) => a ? a.absent * 3 + (a.late || 0) + (a.time ? (+a.time.split(":")[0] * 60 + +a.time.split(":")[1]) / 1000 : 0) : 1e9;
   const list = scope.filter((s) => fit(s) && (!view.qA || norm(s.name).includes(nq) || (qd && s.sid.includes(qd))))
-    .sort(f === "best" ? (a, b) => disc(A.get(a.sid)) - disc(A.get(b.sid)) || a.name.localeCompare(b.name, "ar")
+    .sort(f === "most" ? (a, b) => { const t = (s) => { const x = A.get(s.sid); return x ? x.absent * 1000 + (x.absExc || 0) : 0; }; return t(b) - t(a) || a.name.localeCompare(b.name, "ar"); } : f === "best" ? (a, b) => disc(A.get(a.sid)) - disc(A.get(b.sid)) || a.name.localeCompare(b.name, "ar")
       : (a, b) => order.indexOf(a.grade) - order.indexOf(b.grade) || (+a.cls - +b.cls) || (((A.get(b.sid) || {}).absent || 0) - ((A.get(a.sid) || {}).absent || 0)) || a.name.localeCompare(b.name, "ar"));
   followList = list.map((s) => s.sid);
   const F = followData(), lastAt = [F.er && F.er.at, F.pr && F.pr.at, F.jr && F.jr.at, F.gr && F.gr.at, ac.ab && ac.ab.at, ac.ea && ac.ea.at].filter(Boolean).sort().pop() || "";
-  $("aSThead").innerHTML = `<tr><th class="n">م</th><th>اسم الطالب</th><th>الفصل</th>${ac.ab ? `<th class="n">نسبة الحضور</th>` : ""}<th class="n">أيام الغياب</th>${ac.ab ? `<th class="n">أيام التأخر</th>` : ""}${hasD ? `<th>الغياب المتصل والنمط</th>` : ""}${ac.ea ? `<th class="n">متوسط وقت الحضور</th>` : ""}<th class="no-print">ولي الأمر</th></tr>`;
+  $("aSThead").innerHTML = `<tr><th class="n">م</th><th>اسم الطالب</th><th>الفصل</th>${fp ? `<th class="n">نسبة الحضور</th>` : ""}<th class="n">${nr ? "بدون عذر" : "أيام الغياب"}</th>${fp ? `<th class="n">أيام التأخر</th>` : ""}${hasD ? `<th>الغياب المتصل والنمط</th>` : ""}${ac.ea ? `<th class="n">متوسط وقت الحضور</th>` : ""}<th class="n">بعذر</th><th class="n">حسم المواظبة</th><th>الإجراءات</th><th class="no-print">ولي الأمر</th></tr>`;
   const sb = $("aSRows"); sb.textContent = ""; const frag = document.createDocumentFragment();
   list.forEach((s, i) => {
     const a = A.get(s.sid), tr = document.createElement("tr");
     tr.innerHTML = `<td class="n">${i + 1}</td><td class="name"></td><td>${chip(s)}</td>` +
-      (ac.ab ? `<td class="n">${a && a.pct != null ? `<span class="frac">${fmt1(a.pct)}%</span>` : `<span class="np">—</span>`}</td>` : "") +
+      (fp ? `<td class="n">${a && a.pct != null ? `<span class="frac">${fmt1(a.pct)}%</span>` : `<span class="np">—</span>`}</td>` : "") +
       `<td class="n"${a && a.dates ? ` title="تواريخ الغياب: ${esc(a.dates.map(isoDmy).join("، "))}"` : ""}>${a ? `<span class="frac${isAbs(a) ? " hotv" : ""}">${a.absent}</span> ${stTag(absStage(a.absent))}${a.absExc ? `<span class="np"> (+${a.absExc} بعذر)</span>` : ""}` : `<span class="np">—</span>`}</td>` +
-      (ac.ab ? `<td class="n">${a && a.late != null ? `<span class="frac">${a.late}</span>` : `<span class="np">—</span>`}</td>` : "") +
+      (fp ? `<td class="n">${a && a.late != null ? `<span class="frac">${a.late}</span>` : `<span class="np">—</span>`}</td>` : "") +
       (hasD ? `<td>${a ? consTag(a.streak) + (a.wd ? ` <span class="wdp">يكثر يوم ${a.wd}</span>` : "") + (a.last ? ` <span class="wdp">آخره ${isoDmy(a.last)}</span>` : "") : ""}</td>` : "") +
       (ac.ea ? `<td class="n">${a && a.time ? `<span class="frac">${a.time}</span> ص` : `<span class="np">—</span>`}</td>` : "") +
+      `<td class="n">${a && a.absExc ? `<span class="frac">${a.absExc}</span> ${excTag(excStage(a.absExc))}` : `<span class="np">—</span>`}</td>` +
+      `<td class="n">${a && a.absent ? `<span class="frac">${degW(a.absent)}</span> ${depTag(a.absent)}` : `<span class="np">—</span>`}</td>` +
+      `<td>${a ? actCell(s, a) : ""}</td>` +
       `<td class="no-print">${sendBtn(s, lastAt)}</td>`;
     tr.children[1].textContent = s.name; frag.append(tr);
   });
   sb.append(frag);
-  if (!list.length) sb.innerHTML = `<tr><td colspan="9"><div class="empty"><b>لا يوجد طلاب بهذه التصفية</b>غيّر البحث أو اختر «كل الطلاب».</div></td></tr>`;
+  if (!list.length) sb.innerHTML = `<tr><td colspan="13"><div class="empty"><b>لا يوجد طلاب بهذه التصفية</b>غيّر البحث أو اختر «كل الطلاب».</div></td></tr>`;
   $("aF").value = f;
   const parts = []; if (view.grade) parts.push(shortGrade(view.grade) + " / " + view.cls); if (f !== "all") parts.push($("aF").selectedOptions[0].textContent); if (view.qA) parts.push("بحث: " + view.qA);
   $("aSTitle").textContent = view.grade ? "طلاب " + shortGrade(view.grade) + " / " + view.cls : view.tab ? "طلاب " + shortGrade(view.tab) : "الطلاب";
@@ -2987,22 +3110,23 @@ async function uploadAtt(files) {
   state.att = state.att || []; const done = [], bad = [], stats = [];
   for (const f of xls.concat(pdfs)) {
     let r = null;
-    if (/\.xlsx?$/i.test(f.name)) { try { const sh = await XL.read(f); r = sh ? parseAttXlsx(sh) : null; } catch (e) { r = null; } }
+    if (/\.xlsx?$/i.test(f.name)) { try { const sh = await XL.read(f); r = sh ? (parseNoorAbs(sh) || parseAttXlsx(sh)) : null; } catch (e) { r = null; } }
     else { try { r = await parseAttPdf(f); } catch (e) { r = null; } }
+    if (r && r.kind === "empty") { bad.push(f.name + " (الملف لا يحوي سجلات غياب)"); continue; }
     if (!r) { bad.push(f.name); continue; }
     if (r.kind === "stats") { stats.push(f.name); continue; }
     r.id = "a" + Date.now() + Math.random().toString(36).slice(2, 6); r.at = new Date().toISOString(); r.file = f.name;
     const same = state.att.find((x) => x.kind === r.kind && x.from === r.from && x.to === r.to);
     if (same) state.att = state.att.filter((x) => x !== same);
     state.att.push(r); if (r.kind === "abs") state.attAbs = r.id; else state.attEarly = r.id;
-    done.push((r.src === "xlsx" ? "كشف الغياب والتأخر" : r.kind === "abs" ? "الأكثر غياباً" : "الحضور المبكر") + ` (${r.rows.length} طالباً، ${attRange(r)}${r.days ? "، " + r.days + " يوماً دراسياً" : ""})` + (same ? " — استبدل نسخة سابقة" : ""));
+    done.push((r.src === "noor" ? "كشف الغياب من نور" : r.src === "xlsx" ? "كشف الغياب والتأخر" : r.kind === "abs" ? "الأكثر غياباً" : "الحضور المبكر") + ` (${r.rows.length} طالباً، ${attRange(r)}${r.days ? "، " + r.days + " يوماً دراسياً" : ""})` + (same ? " — استبدل نسخة سابقة" : ""));
   }
   view.grade = view.cls = null; view.qA = ""; $("aQ").value = ""; view.pfA = "need";
   if (done.length) save(); render();
   const parts = [];
   if (done.length) parts.push("قُرئ: " + done.join("، ") + ".");
   if (stats.length) parts.push(`«${stats.join("، ")}» تقرير إحصائي للفصول لا يحوي أسماء الطلاب، فلا يُضاف لملفاتهم.`);
-  if (bad.length) parts.push(`تعذّرت قراءة: ${bad.join("، ")}. تأكد أنه كشف «الغياب والتأخر» أو تقرير «الأكثر غياباً» أو «الحضور المبكر».`);
+  if (bad.length) parts.push(`تعذّرت قراءة: ${bad.join("، ")}. تأكد أنه كشف الغياب من نور، أو كشف «الغياب والتأخر» من البصمة، أو تقرير «الأكثر غياباً» أو «الحضور المبكر».`);
   const nr = state.att.find((x) => x.id === state.attAbs);
   if (nr && nr.hasDates && nr.days && nr.sdCount && nr.sdCount < nr.days) parts.push(`تنبيه: الكشف يذكر ${nr.days} يوماً دراسياً، لكن تواريخ الغياب تغطي ${nr.sdCount} يوماً فقط، فحساب الغياب المتصل تقريبي.`);
   msg("mA", !done.length ? "err" : stats.length || bad.length ? "warn" : "ok", parts.join(" "));
